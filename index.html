@@ -78,49 +78,47 @@
     }
     .tab-inactive:hover { background: #2d2422; color: #f3b37c; }
     
+    /* Grid de 4 columnas x 2 filas compacto para 8 habilidades */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 8px;
-    }
-    @media (min-width: 420px) {
-      .skills-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
     }
     .skill-card-mobile {
-      background: rgba(30, 25, 24, 0.9);
-      border-left: 3px solid #b91c1c;
-      border-radius: 12px;
-      padding: 6px 6px 8px 6px;
+      background: rgba(30, 25, 24, 0.92);
+      border-left: 2.5px solid #b91c1c;
+      border-radius: 10px;
+      padding: 4px 4px 5px 4px;
       transition: all 0.15s;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 3px;
+      min-width: 0;
     }
     .skill-card-mobile:active {
       transform: scale(0.98);
     }
     .skill-name-mobile {
-      font-size: 0.7rem;
+      font-size: 0.58rem;
       font-weight: 700;
       color: #fbbf24;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.15;
       word-break: break-word;
-      background: rgba(0,0,0,0.4);
-      padding: 3px 4px;
-      border-radius: 8px;
+      background: rgba(0,0,0,0.45);
+      padding: 2px 3px;
+      border-radius: 6px;
       cursor: pointer;
     }
     .skill-desc-mobile {
-      font-size: 0.55rem;
+      font-size: 0.48rem;
       color: #9ca3af;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.1;
       word-break: break-word;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -129,19 +127,19 @@
       align-items: center;
       justify-content: space-between;
       background: #0f0c0b;
-      border-radius: 20px;
-      padding: 2px 6px;
+      border-radius: 14px;
+      padding: 2px 4px;
       border: 1px solid #7f2a1d;
-      gap: 4px;
+      gap: 2px;
     }
     .skill-dice-value {
-      font-size: 1rem;
+      font-size: 0.8rem;
       font-weight: bold;
       color: #ff9f6e;
       background: #1f1917;
-      padding: 0px 6px;
-      border-radius: 16px;
-      min-width: 32px;
+      padding: 0px 4px;
+      border-radius: 10px;
+      min-width: 22px;
       text-align: center;
       font-family: monospace;
     }
@@ -149,27 +147,30 @@
       background: #9b2c1d;
       border: none;
       color: white;
-      font-size: 0.65rem;
+      font-size: 0.54rem;
       font-weight: bold;
-      padding: 4px 8px;
-      border-radius: 20px;
+      padding: 3px 5px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 2px;
       cursor: pointer;
       transition: 0.1s;
       line-height: 1;
+      white-space: nowrap;
     }
     .skill-roll-btn:active {
       transform: scale(0.94);
     }
     .edit-icon-micro {
       background: #3a2a28;
-      border-radius: 12px;
-      padding: 2px 6px;
-      font-size: 0.55rem;
+      border-radius: 8px;
+      padding: 1.5px 3.5px;
+      font-size: 0.46rem;
       cursor: pointer;
       white-space: nowrap;
+      line-height: 1.1;
     }
     .edit-icon-micro:hover {
       background: #7f2a1d;
@@ -177,8 +178,15 @@
     .skill-edit-row {
       display: flex;
       justify-content: center;
-      gap: 6px;
-      margin-top: 2px;
+      gap: 2px;
+      margin-top: 1px;
+      flex-wrap: nowrap;
+    }
+    @media (max-width: 380px) {
+      .skills-grid { gap: 4px; }
+      .skill-name-mobile { font-size: 0.52rem; }
+      .skill-roll-btn { font-size: 0.48rem; padding: 2.5px 4px; }
+      .edit-icon-micro { font-size: 0.42rem; padding: 1px 2.5px; }
     }
     input.editable-name-mobile, input.editable-desc-mobile {
       background: #0f0c0b;
@@ -209,7 +217,8 @@
       color: #ffcf9a;
       font-size: 0.85rem;
       cursor: pointer;
-      max-width: 130px;
+      max-width: 150px;
+      user-select: text;
     }
     .online-badge { animation: pulse 2s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
@@ -230,29 +239,36 @@
     button, .skill-card-mobile, .tab-player, .player-name-edit {
       touch-action: manipulation;
     }
-    /* Estilo para los resultados de dados en el historial (más legible) */
-    .history-dice-results {
-      font-family: monospace;
-      font-size: 10px;
-      color: #e07a5f;
-      background: rgba(0,0,0,0.6);
-      padding: 3px 8px;
-      border-radius: 16px;
-      display: inline-block;
-      margin-top: 4px;
-      letter-spacing: 0.5px;
+
+    /* Cuadraditos tipo dado para el historial */
+    .history-dice-box {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+      position: relative;
+      flex: 0 0 auto;
     }
     .history-entry {
-      border-bottom: 1px solid rgba(180, 70, 60, 0.3);
-      padding: 8px 6px;
-      transition: background 0.1s;
+      background: rgba(18, 14, 14, 0.75);
+      border: 1px solid rgba(180, 70, 60, 0.25);
+      border-left: 3px solid #991b1b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      transition: background 0.15s, border-color 0.15s;
     }
     .history-entry:hover {
-      background: rgba(180, 60, 50, 0.1);
+      background: rgba(35, 22, 22, 0.85);
+      border-color: rgba(220, 80, 60, 0.45);
     }
-    /* Contenedor del historial más alto y mejor espaciado */
     #historyLog {
-      max-height: 280px;
+      max-height: 360px;
       overflow-y: auto;
       padding-right: 4px;
       font-size: 12px;
@@ -268,6 +284,7 @@
     .roll-summary { position: sticky; top: 0; z-index: 2; background: rgba(8,8,8,.92); backdrop-filter: blur(8px); }
     @media (max-width: 420px) {
       .dice-result { width: 2rem; height: 2rem; font-size: .78rem; }
+      .history-dice-box { width: 1.65rem; height: 1.65rem; font-size: 0.75rem; }
     }
 
     @keyframes botchHeartbeat {
@@ -316,6 +333,34 @@
       z-index: 60;
       animation: sparkleFloat 2.4s ease-out forwards;
       filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+    }
+
+    @keyframes skullRainFall {
+      0% {
+        opacity: 0;
+        transform: translateY(-40px) translateX(0px) rotate(-15deg) scale(0.7);
+      }
+      15% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(48vh) translateX(14px) rotate(15deg) scale(1.05);
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(105vh) translateX(-12px) rotate(-20deg) scale(0.85);
+      }
+    }
+    .botch-skull-rain {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 65;
+      animation: skullRainFall 3.2s ease-in forwards;
+      filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.85));
     }
 
   </style>
@@ -382,44 +427,45 @@
       </div>
     </div>
 
-    <!-- PESTAÑAS DE JUGADORES COMPACTAS -->
+    <!-- PESTAÑAS DE JUGADORES COMPACTAS (CON COLUMNA EXTRA DE MASTER) -->
     <div class="mb-4">
       <div class="flex flex-wrap gap-0.5 border-b border-red-900/40">
-        <button data-player="german" class="tab-player px-3 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-active">🩸 GERMAN</button>
-        <button data-player="carlos" class="tab-player px-3 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">🗡️ CARLOS</button>
-        <button data-player="ale" class="tab-player px-3 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">🌙 ALE</button>
-        <button data-player="bruno" class="tab-player px-3 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">🏛️ BRUNO</button>
-        <button data-player="master" class="tab-player px-3 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">👑 MASTER</button>
+        <button data-player="german" class="tab-player px-2.5 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-active">🩸 GERMAN</button>
+        <button data-player="carlos" class="tab-player px-2.5 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">🗡️ CARLOS</button>
+        <button data-player="ale" class="tab-player px-2.5 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">🌙 ALE</button>
+        <button data-player="bruno" class="tab-player px-2.5 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">🏛️ BRUNO</button>
+        <button data-player="master" class="tab-player px-2.5 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">👑 MASTER 1</button>
+        <button data-player="master2" class="tab-player px-2.5 py-1.5 rounded-t-lg font-bold text-[11px] transition-all tab-inactive">👁️ MASTER 2</button>
       </div>
       <div class="mt-1 flex justify-between items-center">
         <div class="flex items-center gap-1">
           <span class="text-[8px] text-gray-400">Nombre:</span>
-          <span id="playerNameDisplay" class="player-name-edit inline-block text-xs" contenteditable="true">MUSSAN JAHIN</span>
+          <span id="playerNameDisplay" class="player-name-edit inline-block text-xs" contenteditable="true">Mussan Jahin</span>
         </div>
         <div class="text-[7px] text-amber-700/60">✎ cloud</div>
       </div>
     </div>
 
-    <!-- BOTONES DE HABILIDADES EN GRID 3 COLUMNAS -->
-    <div class="bg-gradient-to-br from-neutral-900/80 to-neutral-950/90 rounded-2xl border border-red-800/30 p-3 mb-4">
+    <!-- BOTONES DE HABILIDADES EN GRID 4 COLUMNAS x 2 FILAS -->
+    <div class="bg-gradient-to-br from-neutral-900/80 to-neutral-950/90 rounded-2xl border border-red-800/30 p-2.5 mb-4">
       <div class="flex justify-between items-center border-b border-red-900/30 pb-1 mb-2">
         <span class="font-bold text-red-300 text-[11px] uppercase tracking-wider">⚔️ HABILIDADES</span>
         <span class="text-[8px] text-amber-500/70">✎ edita campos</span>
       </div>
       <div id="skillsContainer" class="skills-grid"></div>
-      <div class="mt-2 text-center text-[8px] text-gray-500 italic">
+      <div class="mt-1.5 text-center text-[8px] text-gray-500 italic">
         💡 Toca ✎ para editar | Botón 🎲 tira habilidad
       </div>
     </div>
     
     <!-- HISTORIAL SINCRONIZADO MÁS AMPLIO -->
     <div class="bg-black/30 rounded-2xl border border-red-900/30 p-3">
-      <div class="flex items-center gap-1 mb-2">
+      <div class="flex items-center gap-1 mb-2.5">
         <span class="text-xs">📜</span>
         <span class="font-bold text-[11px] uppercase tracking-wider text-red-300">Historial de Tiradas</span>
-        <button id="clearHistoryBtn" class="ml-auto text-[9px] bg-neutral-800 px-2 py-0.5 rounded-full text-gray-400 hover:text-red-300">Limpiar</button>
+        <button id="clearHistoryBtn" class="ml-auto text-[9px] bg-neutral-800 px-2.5 py-0.5 rounded-full text-gray-400 hover:text-red-300 border border-neutral-700">Limpiar</button>
       </div>
-      <div id="historyLog" class="space-y-1 pr-1">
+      <div id="historyLog" class="space-y-2 pr-1">
         <div class="text-gray-500 text-center text-[10px] italic">Cargando...</div>
       </div>
     </div>
@@ -445,22 +491,28 @@
     firebase.initializeApp(firebaseConfig);
     const database = firebase.database();
     
+    const ALL_PLAYER_IDS = ['german', 'carlos', 'ale', 'bruno', 'master', 'master2'];
+
+    // 8 habilidades para formar una grilla exacta de 4 columnas x 2 filas
     const defaultSkills = [
       { id: "perception", name: "👁️ PERCEPCIÓN", desc: "Percepción+Intel" },
       { id: "alert", name: "🕯️ ALERTA", desc: "Percepción+Vigil" },
       { id: "combat", name: "🗡️ COMBATE", desc: "Destreza+Pelea" },
       { id: "persuasion", name: "🎭 LABIA", desc: "Carisma+Persuasión" },
-      { id: "stealth", name: "🏃 ESCABULLIRSE", desc: "Destreza+Sigilo" },
-      { id: "occult", name: "📜 OCULTISMO", desc: "Intel+Ocultismo" }
+      { id: "stealth", name: "🏃 SIGILO", desc: "Destreza+Sigilo" },
+      { id: "occult", name: "📜 OCULTISMO", desc: "Intel+Ocultismo" },
+      { id: "athletics", name: "💪 ATLETISMO", desc: "Fuerza+Atletismo" },
+      { id: "willpower", name: "🧠 VOLUNTAD", desc: "Fuerza de Voluntad" }
     ];
     
-    // Nombres actualizados según personajes
+    // Nombres actualizados según personajes + 2 columnas de Master
     const defaultPlayersData = {
-      german: { name: "Mussan Jahin", skillsData: { perception: 4, alert: 5, combat: 6, persuasion: 7, stealth: 3, occult: 5 } },
-      carlos: { name: "Tuki Tun", skillsData: { perception: 5, alert: 4, combat: 8, persuasion: 4, stealth: 5, occult: 3 } },
-      ale: { name: "Jalen Clot", skillsData: { perception: 6, alert: 5, combat: 5, persuasion: 8, stealth: 4, occult: 6 } },
-      bruno: { name: "Tad Rien", skillsData: { perception: 3, alert: 6, combat: 7, persuasion: 5, stealth: 6, occult: 4 } },
-      master: { name: "MASTER", skillsData: { perception: 8, alert: 8, combat: 8, persuasion: 8, stealth: 8, occult: 8 } }
+      german: { name: "Mussan Jahin", skillsData: { perception: 4, alert: 5, combat: 6, persuasion: 7, stealth: 3, occult: 5, athletics: 4, willpower: 5 } },
+      carlos: { name: "Tuki Tun", skillsData: { perception: 5, alert: 4, combat: 8, persuasion: 4, stealth: 5, occult: 3, athletics: 6, willpower: 5 } },
+      ale: { name: "Jalen Clot", skillsData: { perception: 6, alert: 5, combat: 5, persuasion: 8, stealth: 4, occult: 6, athletics: 3, willpower: 6 } },
+      bruno: { name: "Tad Rien", skillsData: { perception: 3, alert: 6, combat: 7, persuasion: 5, stealth: 6, occult: 4, athletics: 5, willpower: 5 } },
+      master: { name: "MASTER 1", skillsData: { perception: 8, alert: 8, combat: 8, persuasion: 8, stealth: 8, occult: 8, athletics: 8, willpower: 8 } },
+      master2: { name: "MASTER 2", skillsData: { perception: 8, alert: 8, combat: 8, persuasion: 8, stealth: 8, occult: 8, athletics: 8, willpower: 8 } }
     };
     
     let skillsCustomNames = {};
@@ -499,24 +551,45 @@
       database.ref('lastRoll').set({
         playerId, playerName, timestamp: Date.now(), results: rollData.results,
         successes: rollData.successes, isBotch: rollData.isBotch, message: rollData.message,
-        totalDiceThrown: rollData.totalDiceThrown, difficulty: rollData.difficulty, diceUsed
+        totalDiceThrown: rollData.totalDiceThrown, baseDiceCount: rollData.baseDiceCount || diceUsed,
+        explodedDiceCount: rollData.explodedDiceCount || 0,
+        difficulty: rollData.difficulty, diceUsed
       });
     }
     
     function displayFinalRollFromFirebase(rollData) {
-      const { results, successes, isBotch, message, totalDiceThrown, difficulty, playerName } = rollData;
-      if (isBotch) { successDisplay.innerText = '⚰️ PIFIA ⚰️'; successDisplay.classList.add('text-red-500'); }
-      else { successDisplay.innerText = `${successes} ÉXITO${successes !== 1 ? 'S' : ''}`; successDisplay.classList.remove('text-red-500'); }
+      const { results, successes, isBotch, message, totalDiceThrown, baseDiceCount, explodedDiceCount, difficulty, playerName } = rollData;
+      if (isBotch) {
+        successDisplay.innerText = '⚰️ PIFIA ⚰️';
+        successDisplay.classList.add('text-red-500');
+      } else {
+        successDisplay.innerText = `${successes} ÉXITO${successes !== 1 ? 'S' : ''}`;
+        successDisplay.classList.remove('text-red-500');
+      }
       lastRollerName.innerHTML = `🎲 ${playerName || 'Alguien'} tiró`;
-      lastRollDetails.innerHTML = `${totalDiceThrown}d10 (dif:${difficulty})`;
+      const extraInfo = (explodedDiceCount && explodedDiceCount > 0 && baseDiceCount)
+        ? ` (${baseDiceCount} base + ${explodedDiceCount} por 🔥10)`
+        : '';
+      lastRollDetails.innerHTML = `${totalDiceThrown}d10${extraInfo} (dif:${difficulty})`;
       diceVisualContainer.innerHTML = '';
       results.forEach(val => {
         const diceDiv = document.createElement('div');
         diceDiv.className = 'dice-result relative w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm shadow-md fade-in';
-        if (val === 1) { diceDiv.className += ' bg-red-950 border border-red-600 text-red-300'; }
-        else if (val >= difficulty) { diceDiv.className += ' bg-amber-900/70 border border-amber-500 text-amber-200'; if(val===10){ let e=document.createElement('span');e.className='absolute -top-1 -right-1 text-[7px] bg-red-900 rounded-full px-1';e.innerText='🔥';diceDiv.appendChild(e);} }
-        else { diceDiv.className += ' bg-neutral-800 border border-neutral-600 text-gray-300'; }
-        diceDiv.innerText = val; diceVisualContainer.appendChild(diceDiv);
+        if (val === 1) {
+          diceDiv.className += ' bg-red-950 border border-red-600 text-red-300';
+        } else if (val >= difficulty) {
+          diceDiv.className += ' bg-amber-900/70 border border-amber-500 text-amber-200';
+        } else {
+          diceDiv.className += ' bg-neutral-800 border border-neutral-600 text-gray-300';
+        }
+        diceDiv.innerText = val;
+        if (val === 10) {
+          const e = document.createElement('span');
+          e.className = 'absolute -top-1 -right-1 text-[7px] bg-red-900 rounded-full px-1';
+          e.innerText = '🔥';
+          diceDiv.appendChild(e);
+        }
+        diceVisualContainer.appendChild(diceDiv);
       });
       specialMsgSpan.innerHTML = message;
       const tensCount = results.filter(v => v === 10).length;
@@ -524,6 +597,7 @@
       if (isBotch) {
         specialMsgSpan.className = 'mt-2 text-base sm:text-lg font-extrabold text-center uppercase tracking-wider text-red-400 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]';
         document.body.classList.add('botch-heartbeat');
+        triggerSkullRain();
       } else if (isEpicRoll) {
         document.body.classList.remove('botch-heartbeat');
         specialMsgSpan.className = 'mt-2 text-lg sm:text-xl font-black text-center uppercase tracking-widest text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]';
@@ -537,38 +611,71 @@
     function loadPlayersFromFirebase() {
       database.ref('players').on('value', (snapshot) => {
         const data = snapshot.val();
-        if (data) for (let player of ['german','carlos','ale','bruno','master']) {
-          if(data[player]){ if(data[player].name) defaultPlayersData[player].name=data[player].name;
-            if(data[player].skillsData) defaultPlayersData[player].skillsData={...defaultPlayersData[player].skillsData,...data[player].skillsData};
-            if(data[player].skillsCustomNames) { if(!skillsCustomNames[player]) skillsCustomNames[player]={}; skillsCustomNames[player]={...skillsCustomNames[player],...data[player].skillsCustomNames};}
-            if(data[player].skillsCustomDescs) { if(!skillsCustomDescs[player]) skillsCustomDescs[player]={}; skillsCustomDescs[player]={...skillsCustomDescs[player],...data[player].skillsCustomDescs};}
+        if (data) {
+          for (let player of ALL_PLAYER_IDS) {
+            if (data[player]) {
+              if (data[player].name) defaultPlayersData[player].name = data[player].name;
+              if (data[player].skillsData) defaultPlayersData[player].skillsData = { ...defaultPlayersData[player].skillsData, ...data[player].skillsData };
+              if (data[player].skillsCustomNames) {
+                if (!skillsCustomNames[player]) skillsCustomNames[player] = {};
+                skillsCustomNames[player] = { ...skillsCustomNames[player], ...data[player].skillsCustomNames };
+              }
+              if (data[player].skillsCustomDescs) {
+                if (!skillsCustomDescs[player]) skillsCustomDescs[player] = {};
+                skillsCustomDescs[player] = { ...skillsCustomDescs[player], ...data[player].skillsCustomDescs };
+              }
+            }
           }
         }
-        if(currentPlayer){ renderSkillsForCurrentPlayer(); updatePlayerNameDisplay(); }
+        if (currentPlayer) {
+          renderSkillsForCurrentPlayer();
+          updatePlayerNameDisplay();
+        }
       });
     }
     
-    function savePlayerToFirebase(playerId){ database.ref(`players/${playerId}`).set({ name:defaultPlayersData[playerId].name, skillsData:defaultPlayersData[playerId].skillsData, skillsCustomNames:skillsCustomNames[playerId]||{}, skillsCustomDescs:skillsCustomDescs[playerId]||{} }); }
+    function savePlayerToFirebase(playerId) {
+      database.ref(`players/${playerId}`).set({
+        name: defaultPlayersData[playerId].name,
+        skillsData: defaultPlayersData[playerId].skillsData,
+        skillsCustomNames: skillsCustomNames[playerId] || {},
+        skillsCustomDescs: skillsCustomDescs[playerId] || {}
+      });
+    }
     
     function listenHistory() { 
-      database.ref('history').limitToLast(50).on('value',(snapshot)=>{ 
-        const data=snapshot.val(); 
-        if(data){ 
-          renderHistoryFromFirebase(Object.values(data).reverse()); 
+      database.ref('history').limitToLast(50).on('value', (snapshot) => { 
+        const data = snapshot.val(); 
+        if (data) { 
+          const entries = Object.entries(data)
+            .map(([key, val]) => ({ _key: key, ...val }))
+            .sort((a, b) => {
+              const tA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+              const tB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+              if (tA !== tB) return tB - tA;
+              return b._key.localeCompare(a._key);
+            });
+          renderHistoryFromFirebase(entries); 
         } else { 
-          document.getElementById('historyLog').innerHTML='<div class="text-gray-500 text-center text-[11px] italic">Sin tiradas aún</div>'; 
+          document.getElementById('historyLog').innerHTML = '<div class="text-gray-500 text-center text-[11px] italic">Sin tiradas aún</div>'; 
         } 
       }); 
     }
     
     function saveRollToFirebase(rollData, playerId, diceUsed) { 
-      const playerName = defaultPlayersData[playerId]?.name || playerId.toUpperCase(); 
+      const displayedName = playerNameDisplay.innerText.trim();
+      if (displayedName && defaultPlayersData[playerId]) {
+        defaultPlayersData[playerId].name = displayedName;
+      }
+      const playerName = defaultPlayersData[playerId]?.name || displayedName || playerId.toUpperCase(); 
       const rollEntry = { 
         playerId, 
         playerName, 
         timestamp: new Date().toISOString(), 
         timeFormatted: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'}), 
-        diceCount: rollData.totalDiceThrown, 
+        diceCount: rollData.totalDiceThrown,
+        baseDiceCount: rollData.baseDiceCount || diceUsed,
+        explodedDiceCount: rollData.explodedDiceCount || 0,
         difficulty: rollData.difficulty, 
         successes: rollData.successes, 
         isBotch: rollData.isBotch, 
@@ -582,55 +689,106 @@
     
     function renderHistoryFromFirebase(historyArray) { 
       const historyDiv = document.getElementById('historyLog'); 
-      if(!historyArray || historyArray.length === 0) { 
+      if (!historyArray || historyArray.length === 0) { 
         historyDiv.innerHTML = '<div class="text-gray-500 text-center text-[11px] italic">Sin tiradas aún</div>'; 
         return; 
       } 
       historyDiv.innerHTML = historyArray.map(entry => {
-        let resultadosStr = '';
+        let diceValues = [];
         if (entry.results && Array.isArray(entry.results)) {
-          resultadosStr = entry.results.join(', ');
+          diceValues = entry.results;
         } else if (entry.resultsString) {
-          resultadosStr = entry.resultsString;
+          diceValues = String(entry.resultsString).split(',').map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
         }
-        const resultadosHTML = resultadosStr ? `<div class="history-dice-results mt-1">🎲 ${resultadosStr}</div>` : '';
+
+        const diff = entry.difficulty || 6;
+
+        // Cuadraditos tipo dado en fila
+        const diceSquaresHTML = diceValues.length > 0
+          ? `<div class="flex flex-wrap gap-1.5 my-2 items-center">` + diceValues.map(val => {
+              let boxClass = 'bg-neutral-800 border border-neutral-600 text-gray-300';
+              let fireBadge = '';
+              if (val === 1) {
+                boxClass = 'bg-red-950 border border-red-600 text-red-300';
+              } else if (val >= diff) {
+                boxClass = 'bg-amber-900/75 border border-amber-500 text-amber-200';
+              }
+              if (val === 10) {
+                fireBadge = `<span class="absolute -top-1 -right-1 text-[7px] bg-red-900 rounded-full px-0.5 leading-none">🔥</span>`;
+              }
+              return `<div class="history-dice-box ${boxClass}">${val}${fireBadge}</div>`;
+            }).join('') + `</div>`
+          : '';
+
+        // Resultado grande (Éxitos, Pifia o Fracaso)
+        let bigOutcomeHTML = '';
+        if (entry.isBotch) {
+          bigOutcomeHTML = `<div class="font-['Cinzel'] text-base sm:text-lg font-extrabold text-red-500 uppercase tracking-wider drop-shadow-[0_0_6px_rgba(239,68,68,0.6)]">💀 PIFIA 💀</div>`;
+        } else if (entry.successes > 0) {
+          bigOutcomeHTML = `<div class="font-['Cinzel'] text-base sm:text-lg font-extrabold text-amber-300 uppercase tracking-wider">✨ ${entry.successes} ÉXITO${entry.successes !== 1 ? 'S' : ''} ✨</div>`;
+        } else {
+          bigOutcomeHTML = `<div class="font-['Cinzel'] text-base sm:text-lg font-bold text-gray-400 uppercase tracking-wider">❌ 0 ÉXITOS (FRACASO)</div>`;
+        }
+
+        const extraTag = (entry.explodedDiceCount && entry.explodedDiceCount > 0 && entry.baseDiceCount)
+          ? ` (${entry.baseDiceCount}+${entry.explodedDiceCount}🔥)`
+          : '';
+
         return `<div class="history-entry fade-in">
-          <div class="flex flex-wrap items-center gap-2 justify-between">
-            <span class="text-amber-400 text-[9px] font-mono">[${entry.timeFormatted}]</span>
-            <span class="text-red-300 font-bold text-xs">${entry.playerName}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-red-300 font-bold text-xs uppercase tracking-wide">🎭 ${entry.playerName || 'Jugador'}</span>
+              <span class="text-[10px] text-gray-400 font-mono bg-black/50 px-1.5 py-0.5 rounded border border-white/5">${entry.diceCount}d10${extraTag} · dif:${diff}</span>
+            </div>
+            <span class="text-amber-400/80 text-[9px] font-mono">[${entry.timeFormatted || ''}]</span>
           </div>
-          <div class="text-[11px] text-gray-400 mt-1">
-            ${entry.diceCount}d10 (dif:${entry.difficulty})
-          </div>
-          ${resultadosHTML}
-          <div class="mt-1">
-            <span class="${entry.isBotch ? 'text-red-500 font-bold' : 'text-green-400'} text-[11px] font-semibold">
-              ${entry.isBotch ? '💀 PIFIA 💀' : `✨ ${entry.successes} éxito${entry.successes !== 1 ? 's' : ''} ✨`}
-            </span>
+          ${diceSquaresHTML}
+          <div class="mt-1 pt-1 border-t border-white/5 flex items-center justify-between">
+            ${bigOutcomeHTML}
           </div>
         </div>`;
       }).join(''); 
     }
     
-    function clearGlobalHistory(){ if(confirm('⚠️ ¿Limpiar TODO el historial compartido?')) database.ref('history').remove(); }
+    function clearGlobalHistory() {
+      if (confirm('⚠️ ¿Limpiar TODO el historial compartido?')) database.ref('history').remove();
+    }
     
-    // LÓGICA CORREGIDA: Pifia solo si NO hay éxitos Y hay al menos un 1
-    function advancedVampireRoll(diceCount,difficulty){ 
-      let allRolls=[], successCount=0, ones=0, diceToRoll=diceCount; 
-      while(diceToRoll>0){ 
-        const roll=Math.floor(Math.random()*10)+1; 
-        allRolls.push(roll); 
-        if(roll>=difficulty) successCount++; 
-        if(roll===1) ones++; 
-        if(roll===10) diceToRoll++; 
-        diceToRoll--; 
-      } 
-      // Cálculo de éxitos netos: éxitos menos unos, pero mínimo 0
-      let netSuccesses = successCount - ones;
-      if (netSuccesses < 0) netSuccesses = 0;
-      
-      // Pifia solo si no hubo NINGÚN éxito original y al menos un 1
-      const isBotch = (successCount === 0 && ones > 0);
+    // LÓGICA DE TIRADA CON EXPLOSIÓN DE 10 GARANTIZADA:
+    // - Cada dado inicial se tira.
+    // - Por CADA 10 que salga (tanto en los dados iniciales como en los dados extra),
+    //   se tira 1 dado adicional (explosión en cadena), garantizando que el total de dados
+    //   tirados sea siempre: dadosIniciales + cantidadDe10Obtenidos.
+    // - Cada 1 cancela un éxito (successCount - ones).
+    // - Si sobran unos después de anular todos los éxitos (ones > successCount), es PIFIA.
+    function advancedVampireRoll(diceCount, difficulty) { 
+      const baseDice = Math.max(1, parseInt(diceCount, 10) || 1);
+      let allRolls = [];
+      let successCount = 0;
+      let ones = 0;
+      let explodedCount = 0;
+      let pendingRolls = baseDice;
+
+      while (pendingRolls > 0) {
+        pendingRolls--;
+        const roll = Math.floor(Math.random() * 10) + 1;
+        allRolls.push(roll);
+
+        if (roll >= difficulty) {
+          successCount++;
+        }
+        if (roll === 1) {
+          ones++;
+        }
+        if (roll === 10) {
+          pendingRolls++;
+          explodedCount++;
+        }
+      }
+
+      const rawNet = successCount - ones;
+      const netSuccesses = Math.max(0, rawNet);
+      const isBotch = (ones > 0 && rawNet < 0);
       
       let finalSuccess = netSuccesses;
       let specialMsg = '';
@@ -645,7 +803,16 @@
       } else {
         specialMsg = '❌ Fracaso.';
       }
-      return { results: allRolls, successes: finalSuccess, isBotch, message: specialMsg, totalDiceThrown: allRolls.length, difficulty };
+      return {
+        results: allRolls,
+        successes: finalSuccess,
+        isBotch,
+        message: specialMsg,
+        totalDiceThrown: allRolls.length,
+        baseDiceCount: baseDice,
+        explodedDiceCount: explodedCount,
+        difficulty
+      };
     }
     
     function triggerEpicSparkles() {
@@ -664,79 +831,156 @@
       }
     }
 
-    function showRollingAnimation(durationMs,finalCallback){
+    function triggerSkullRain() {
+      const skulls = ['💀', '☠️', '💀', '⚰️'];
+      for (let i = 0; i < 34; i++) {
+        setTimeout(() => {
+          const el = document.createElement('span');
+          el.className = 'botch-skull-rain';
+          el.innerText = skulls[Math.floor(Math.random() * skulls.length)];
+          el.style.left = (2 + Math.random() * 94) + 'vw';
+          el.style.fontSize = (16 + Math.random() * 18) + 'px';
+          el.style.animationDuration = (2.4 + Math.random() * 1.4) + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3900);
+        }, i * 65);
+      }
+    }
+
+    function showRollingAnimation(durationMs, finalCallback) {
       document.body.classList.remove('botch-heartbeat'); 
-      diceVisualContainer.innerHTML=''; 
-      for(let i=0;i<Math.min(pendingDiceCount,12);i++){ 
-        const animDice=document.createElement('div'); 
-        animDice.className='w-9 h-9 rounded-lg bg-gradient-to-br from-gray-800 to-gray-900 border border-red-700/60 flex items-center justify-center rolling-dice shadow'; 
-        const qMark=document.createElement('span'); 
-        qMark.className='text-base font-black text-red-400/80'; 
-        qMark.innerText='?'; 
+      diceVisualContainer.innerHTML = ''; 
+      for (let i = 0; i < Math.min(pendingDiceCount, 12); i++) { 
+        const animDice = document.createElement('div'); 
+        animDice.className = 'w-9 h-9 rounded-lg bg-gradient-to-br from-gray-800 to-gray-900 border border-red-700/60 flex items-center justify-center rolling-dice shadow'; 
+        const qMark = document.createElement('span'); 
+        qMark.className = 'text-base font-black text-red-400/80'; 
+        qMark.innerText = '?'; 
         animDice.appendChild(qMark); 
         diceVisualContainer.appendChild(animDice); 
       } 
-      successDisplay.innerText='🎲'; 
-      specialMsgSpan.innerHTML='<span class="rolling-placeholder text-[9px]">⚙️ Dados rodando...</span>'; 
-      rollBtn.disabled=true; 
-      rollBtn.style.opacity='0.6'; 
-      setTimeout(()=>{ finalCallback(); rollBtn.disabled=false; rollBtn.style.opacity='1'; },durationMs); 
+      successDisplay.innerText = '🎲'; 
+      specialMsgSpan.innerHTML = '<span class="rolling-placeholder text-[9px]">⚙️ Dados rodando...</span>'; 
+      rollBtn.disabled = true; 
+      rollBtn.style.opacity = '0.6'; 
+      setTimeout(() => { finalCallback(); rollBtn.disabled = false; rollBtn.style.opacity = '1'; }, durationMs); 
     }
     
-    function performRollWithAnimation(diceOverride=null){ 
-      if(isRolling) return; 
-      isRolling=true; 
-      let diceToUse=(diceOverride!==null)?diceOverride:(currentSkillDice!==null?currentSkillDice:pendingDiceCount); 
-      if(diceToUse<1) diceToUse=1; 
-      const diff=currentDifficulty; 
-      const activePlayer=currentPlayer; 
-      showRollingAnimation(700,()=>{ 
-        const rollResult=advancedVampireRoll(diceToUse,diff); 
-        const playerName=defaultPlayersData[activePlayer]?.name||activePlayer.toUpperCase(); 
-        displayFinalRollFromFirebase({...rollResult,playerName}); 
-        saveRollToFirebase(rollResult,activePlayer,diceToUse); 
-        isRolling=false; 
+    function performRollWithAnimation(diceOverride = null) { 
+      if (isRolling) return; 
+      isRolling = true; 
+      let diceToUse = (diceOverride !== null) ? diceOverride : (currentSkillDice !== null ? currentSkillDice : pendingDiceCount); 
+      if (diceToUse < 1) diceToUse = 1; 
+      const diff = currentDifficulty; 
+      const activePlayer = currentPlayer; 
+      showRollingAnimation(700, () => { 
+        const rollResult = advancedVampireRoll(diceToUse, diff); 
+        const playerName = defaultPlayersData[activePlayer]?.name || activePlayer.toUpperCase(); 
+        displayFinalRollFromFirebase({ ...rollResult, playerName }); 
+        saveRollToFirebase(rollResult, activePlayer, diceToUse); 
+        isRolling = false; 
         rollBtn.classList.add('roll-btn-active'); 
-        setTimeout(()=>rollBtn.classList.remove('roll-btn-active'),400); 
-        currentSkillDice=null; 
-        customDiceIndicator.innerText=`${pendingDiceCount} dados`; 
+        setTimeout(() => rollBtn.classList.remove('roll-btn-active'), 400); 
+        currentSkillDice = null; 
+        customDiceIndicator.innerText = `${pendingDiceCount} dados`; 
       }); 
     }
     
-    // RENDER HABILIDADES EN GRID 3 COLUMNAS
-    function renderSkillsForCurrentPlayer(){
-      const player=defaultPlayersData[currentPlayer]; if(!player) return;
-      skillsContainer.innerHTML='';
-      defaultSkills.forEach(skill=>{
-        const skillValue=player.skillsData[skill.id];
-        let displayName=(skillsCustomNames[currentPlayer]?.[skill.id]) || skill.name;
-        let displayDesc=(skillsCustomDescs[currentPlayer]?.[skill.id]) || skill.desc;
-        const card=document.createElement('div'); card.className='skill-card-mobile';
-        const nameDiv=document.createElement('div'); nameDiv.className='skill-name-mobile'; nameDiv.innerText=displayName;
-        const descDiv=document.createElement('div'); descDiv.className='skill-desc-mobile'; descDiv.innerText=displayDesc;
-        const diceArea=document.createElement('div'); diceArea.className='skill-dice-area';
-        const diceValSpan=document.createElement('span'); diceValSpan.className='skill-dice-value'; diceValSpan.innerText=skillValue;
-        const rollBtnSkill=document.createElement('button'); rollBtnSkill.className='skill-roll-btn'; rollBtnSkill.innerHTML='🎲 TIRAR';
-        rollBtnSkill.addEventListener('click',()=>{ currentSkillDice=skillValue; customDiceSlider.value=diceToSliderPos(skillValue); customDiceIndicator.innerText=`${skillValue} dados (hab)`; performRollWithAnimation(skillValue); });
+    // RENDER HABILIDADES EN GRID 4 COLUMNAS x 2 FILAS
+    function renderSkillsForCurrentPlayer() {
+      const player = defaultPlayersData[currentPlayer];
+      if (!player) return;
+      skillsContainer.innerHTML = '';
+      defaultSkills.forEach(skill => {
+        const skillValue = (player.skillsData && player.skillsData[skill.id] !== undefined) ? player.skillsData[skill.id] : 4;
+        let displayName = (skillsCustomNames[currentPlayer]?.[skill.id]) || skill.name;
+        let displayDesc = (skillsCustomDescs[currentPlayer]?.[skill.id]) || skill.desc;
+        const card = document.createElement('div'); card.className = 'skill-card-mobile';
+        const nameDiv = document.createElement('div'); nameDiv.className = 'skill-name-mobile'; nameDiv.innerText = displayName;
+        const descDiv = document.createElement('div'); descDiv.className = 'skill-desc-mobile'; descDiv.innerText = displayDesc;
+        const diceArea = document.createElement('div'); diceArea.className = 'skill-dice-area';
+        const diceValSpan = document.createElement('span'); diceValSpan.className = 'skill-dice-value'; diceValSpan.innerText = skillValue;
+        const rollBtnSkill = document.createElement('button'); rollBtnSkill.className = 'skill-roll-btn'; rollBtnSkill.innerHTML = '🎲 TIRAR';
+        rollBtnSkill.addEventListener('click', () => {
+          currentSkillDice = skillValue;
+          customDiceSlider.value = diceToSliderPos(skillValue);
+          customDiceIndicator.innerText = `${skillValue} dados (hab)`;
+          performRollWithAnimation(skillValue);
+        });
         diceArea.appendChild(diceValSpan); diceArea.appendChild(rollBtnSkill);
-        const editRow=document.createElement('div'); editRow.className='skill-edit-row';
-        const editNameBtn=document.createElement('button'); editNameBtn.className='edit-icon-micro'; editNameBtn.innerText='✎ nom';
-        const editDescBtn=document.createElement('button'); editDescBtn.className='edit-icon-micro'; editDescBtn.innerText='✎ desc';
-        const editDiceBtn=document.createElement('button'); editDiceBtn.className='edit-icon-micro'; editDiceBtn.innerText='✎ dados';
-        editNameBtn.addEventListener('click',()=>{ let newName=prompt('Editar nombre habilidad:',displayName); if(newName && newName.trim()){ if(!skillsCustomNames[currentPlayer]) skillsCustomNames[currentPlayer]={}; skillsCustomNames[currentPlayer][skill.id]=newName.trim(); nameDiv.innerText=newName.trim(); savePlayerToFirebase(currentPlayer); } });
-        editDescBtn.addEventListener('click',()=>{ let newDesc=prompt('Editar descripción:',displayDesc); if(newDesc && newDesc.trim()){ if(!skillsCustomDescs[currentPlayer]) skillsCustomDescs[currentPlayer]={}; skillsCustomDescs[currentPlayer][skill.id]=newDesc.trim(); descDiv.innerText=newDesc.trim(); savePlayerToFirebase(currentPlayer); } });
-        editDiceBtn.addEventListener('click',()=>{ let newDice=prompt('Editar dados de habilidad (1-50):',skillValue); let val=parseInt(newDice,10); if(!isNaN(val) && val>=1 && val<=50){ defaultPlayersData[currentPlayer].skillsData[skill.id]=val; diceValSpan.innerText=val; savePlayerToFirebase(currentPlayer); } });
+        const editRow = document.createElement('div'); editRow.className = 'skill-edit-row';
+        const editNameBtn = document.createElement('button'); editNameBtn.className = 'edit-icon-micro'; editNameBtn.innerText = '✎nom';
+        const editDescBtn = document.createElement('button'); editDescBtn.className = 'edit-icon-micro'; editDescBtn.innerText = '✎desc';
+        const editDiceBtn = document.createElement('button'); editDiceBtn.className = 'edit-icon-micro'; editDiceBtn.innerText = '✎dad';
+        editNameBtn.addEventListener('click', () => {
+          let newName = prompt('Editar nombre habilidad:', displayName);
+          if (newName && newName.trim()) {
+            if (!skillsCustomNames[currentPlayer]) skillsCustomNames[currentPlayer] = {};
+            skillsCustomNames[currentPlayer][skill.id] = newName.trim();
+            nameDiv.innerText = newName.trim();
+            savePlayerToFirebase(currentPlayer);
+          }
+        });
+        editDescBtn.addEventListener('click', () => {
+          let newDesc = prompt('Editar descripción:', displayDesc);
+          if (newDesc && newDesc.trim()) {
+            if (!skillsCustomDescs[currentPlayer]) skillsCustomDescs[currentPlayer] = {};
+            skillsCustomDescs[currentPlayer][skill.id] = newDesc.trim();
+            descDiv.innerText = newDesc.trim();
+            savePlayerToFirebase(currentPlayer);
+          }
+        });
+        editDiceBtn.addEventListener('click', () => {
+          let newDice = prompt('Editar dados de habilidad (1-50):', skillValue);
+          let val = parseInt(newDice, 10);
+          if (!isNaN(val) && val >= 1 && val <= 50) {
+            defaultPlayersData[currentPlayer].skillsData[skill.id] = val;
+            diceValSpan.innerText = val;
+            savePlayerToFirebase(currentPlayer);
+          }
+        });
         editRow.appendChild(editNameBtn); editRow.appendChild(editDescBtn); editRow.appendChild(editDiceBtn);
         card.appendChild(nameDiv); card.appendChild(descDiv); card.appendChild(diceArea); card.appendChild(editRow);
         skillsContainer.appendChild(card);
       });
     }
     
-    function updatePlayerNameDisplay(){ const p=defaultPlayersData[currentPlayer]; if(p){ playerNameDisplay.innerText=p.name; currentPlayerBadge.innerHTML=`🎭 ${p.name}`; } }
+    function updatePlayerNameDisplay() {
+      const p = defaultPlayersData[currentPlayer];
+      if (p) {
+        playerNameDisplay.innerText = p.name;
+        currentPlayerBadge.innerHTML = `🎭 ${p.name}`;
+      }
+    }
     
-    function switchPlayer(playerId){ currentPlayer=playerId; updatePlayerNameDisplay(); renderSkillsForCurrentPlayer(); currentSkillDice=null; customDiceIndicator.innerText=`${pendingDiceCount} dados`; document.querySelectorAll('.tab-player').forEach(btn=>{ if(btn.getAttribute('data-player')===playerId){ btn.classList.add('tab-active'); btn.classList.remove('tab-inactive'); } else{ btn.classList.add('tab-inactive'); btn.classList.remove('tab-active'); } }); }
+    function switchPlayer(playerId) {
+      if (document.activeElement === playerNameDisplay && currentPlayer && defaultPlayersData[currentPlayer]) {
+        const pendingName = playerNameDisplay.innerText.trim();
+        if (pendingName && pendingName !== defaultPlayersData[currentPlayer].name) {
+          defaultPlayersData[currentPlayer].name = pendingName;
+          savePlayerToFirebase(currentPlayer);
+        }
+      }
+      currentPlayer = playerId;
+      updatePlayerNameDisplay();
+      renderSkillsForCurrentPlayer();
+      currentSkillDice = null;
+      customDiceIndicator.innerText = `${pendingDiceCount} dados`;
+      document.querySelectorAll('.tab-player').forEach(btn => {
+        if (btn.getAttribute('data-player') === playerId) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('tab-inactive');
+        } else {
+          btn.classList.add('tab-inactive');
+          btn.classList.remove('tab-active');
+        }
+      });
+    }
     
-    function updateDifficulty(){ currentDifficulty=parseInt(difficultySlider.value,10); difficultyValueSpan.innerText=currentDifficulty; }
+    function updateDifficulty() {
+      currentDifficulty = parseInt(difficultySlider.value, 10);
+      difficultyValueSpan.innerText = currentDifficulty;
+    }
     function sliderPosToDice(pos) {
       if (pos <= 500) {
         return Math.max(1, Math.min(10, Math.round(1 + (pos / 500) * 9)));
@@ -751,14 +995,45 @@
         return Math.round(500 + ((dice - 10) / 40) * 500);
       }
     }
-    function updateCustomDice(){ pendingDiceCount=sliderPosToDice(parseInt(customDiceSlider.value,10)); customDiceIndicator.innerText=`${pendingDiceCount} dados`; currentSkillDice=null; }
+    function updateCustomDice() {
+      pendingDiceCount = sliderPosToDice(parseInt(customDiceSlider.value, 10));
+      customDiceIndicator.innerText = `${pendingDiceCount} dados`;
+      currentSkillDice = null;
+    }
     
-    playerNameDisplay.addEventListener('blur',function(){ let newName=this.innerText.trim(); if(newName==="") newName=defaultPlayersData[currentPlayer].name; defaultPlayersData[currentPlayer].name=newName; this.innerText=newName; currentPlayerBadge.innerHTML=`🎭 ${newName}`; savePlayerToFirebase(currentPlayer); renderSkillsForCurrentPlayer(); });
-    customDiceSlider.addEventListener('input',updateCustomDice); difficultySlider.addEventListener('input',updateDifficulty); rollBtn.addEventListener('click',()=>performRollWithAnimation(null)); clearHistoryBtn.addEventListener('click',clearGlobalHistory);
-    document.querySelectorAll('.tab-player').forEach(btn=>{ btn.addEventListener('click',()=>{ const pid=btn.getAttribute('data-player'); if(pid) switchPlayer(pid); }); });
+    playerNameDisplay.addEventListener('blur', function() {
+      let newName = this.innerText.trim();
+      if (newName === "") newName = defaultPlayersData[currentPlayer].name;
+      defaultPlayersData[currentPlayer].name = newName;
+      this.innerText = newName;
+      currentPlayerBadge.innerHTML = `🎭 ${newName}`;
+      savePlayerToFirebase(currentPlayer);
+      renderSkillsForCurrentPlayer();
+    });
+    playerNameDisplay.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+      }
+    });
+    customDiceSlider.addEventListener('input', updateCustomDice);
+    difficultySlider.addEventListener('input', updateDifficulty);
+    rollBtn.addEventListener('click', () => performRollWithAnimation(null));
+    clearHistoryBtn.addEventListener('click', clearGlobalHistory);
+    document.querySelectorAll('.tab-player').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.getAttribute('data-player');
+        if (pid) switchPlayer(pid);
+      });
+    });
     
-    updateDifficulty(); updateCustomDice(); switchPlayer('german'); loadPlayersFromFirebase(); listenHistory(); listenLastRoll();
-    diceVisualContainer.innerHTML='<div class="text-[10px] text-gray-400 italic w-full text-center">✅ Conectado</div>';
+    updateDifficulty();
+    updateCustomDice();
+    switchPlayer('german');
+    loadPlayersFromFirebase();
+    listenHistory();
+    listenLastRoll();
+    diceVisualContainer.innerHTML = '<div class="text-[10px] text-gray-400 italic w-full text-center">✅ Conectado</div>';
   </script>
 </body>
 </html>
